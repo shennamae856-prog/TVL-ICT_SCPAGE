@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Website</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="TVL-ICT.css">
+
+<style>
+
+body {
+  font-family: Arial;
+  margin: 0;
+  background-color: #171239;
+  text-align: justify;   /* ADDED */
+  
+}
+
+/* Header */
+.header {
+  padding: 20px;
+  text-align: center;
+  background: #1d154f;
+  color: white;
+}
+
+/* Navigation */
+.navbar {
+  text-align: center;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.navbar a {
+  float: none;
+  display: inline-block;
+  color: rgb(8, 0, 40);
+  padding: 14px 20px;
+  text-decoration: none;
+}
+
+.navbar a:hover {
+  background-color: #ddd;
+  color: black;
+}
+
+/* Main */
+.main {
+  padding: 20px;
+  width: 95%;
+  max-width: 1100px;
+  margin: auto;
+  padding-top: 100000px;
+}
+
+/* Vertical Cards */
+.card {
+  background-color: white;
+  padding: 30px;
+  margin-bottom: 20px;   /* spacing between sections */
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.02);
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.card {
+  background-color: white;
+  padding: 40px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  line-height: 1.7;
+  max-width: 900px;   /* limit width */
+  margin: 0 auto 20px auto;  /* center it */
+}
+
+.card h2 {
+  margin-top: 0;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 10px;
+}
+
+.card h3 {
+  margin-top: 25px;
+  color: #333;
+}
+
+.card ul, .card ol {
+  padding-left: 20px;
+}
+
+hr {
+  margin: 30px 0;
+  border: 1px solid #eee;
+}
+
+/* Footer */
+.footer {
+  padding: 20px;
+  text-align: center;
+  background: #ffffff;
+
+}
+
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .gallery img {
+    max-width: 100%;
+  }
+}
+
+.gallery img {
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+
+#tvl ul,
+#tvl ol {
+  list-style-position: inside;
+  padding: 0;
+}
+
+#tvl li {
+  text-align:left;
+}
+
+.box {
+  padding: 20px;
+}
+
+h2 {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 20px;
+  }
+
+  h1, h2, h3 {
+    text-align: center;
+  }
+}
+
+/* FORCE JUSTIFY ALL TEXT CONTENT */
+.card p,
+.card li,
+.card ul,
+.card ol {
+  text-align: justify !important;
+}
+
+/* Keep headings centered */
+.card h1,
+.card h2,
+.card h3,
+.card h4 {
+  text-align: center !important;
+}
+
+
+.container{
+    width:95%;
+    max-width:550px;
+    background:#111;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 0 25px cyan;
+}
+
+.container h1{
+    color:cyan;
+}
+
+.timer{
+    font-size:18px;
+    margin:10px 0;
+    color:orange;
+}
+
+.question{
+    margin:20px 0;
+    font-size:18px;
+    color: white;
+}
+
+.btn{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border:none;
+    border-radius:8px;
+    font-size:15px;
+    cursor:pointer;
+    background:#00c6ff;
+    color:black;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#00ffcc;
+}
+
+.correct{
+    background:limegreen !important;
+}
+
+.wrong{
+    background:red !important;
+}
+
+.score{
+    margin-top:10px;
+}
+
+@media(max-width:480px){
+    .question{font-size:16px;}
+    .btn{font-size:14px;}
+}
+
+.game-content{
+    padding-top: 300px;
+    padding-bottom: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="header_container">
+
+  
+<div class="header">
+  <h1>WELCOME TO LCBA</h1>
+  <h2>TVL-ICT</h2>
+</div>
+
+<div class="navbar">
+  <a href="index.html">About LCBA</a>
+  <a href="ICT.html">TVL-ICT</a>
+  <a href="IMAGES.html">Image Gallery</a>
+  <a href="VIDEO.html">Video Gallery</a>
+  <a href="ict-game.html" style="float:right">Games</a>
+</div>
+
+</div>
+
+<div class="game-content">
+
+    <div class="container">
+    <h1>TVL-ICT HARD MODE</h1>
+    <div class="timer" id="timer">Time: 15</div>
+    <div class="question" id="question"></div>
+    <div id="answers"></div>
+    <div class="score" id="score">Score: 0</div>
+</div>
+
+<script>
+const quiz = [
+{
+question:"What does EMTECH stand for?",
+answers:["Electronic Technology","Emerging Technologies","Engineering Technology","Energy Technology"],
+correct:1
+},
+{
+question:"Which of the following is an example of emerging technology?",
+answers:["Artificial Intelligence","Chalkboard","Notebook","Pencil"],
+correct:0
+},
+{
+question:"What does AI stand for?",
+answers:["Automatic Internet","Artificial Intelligence","Advanced Internet","Artificial Information"],
+correct:1
+},
+{
+question:"What technology connects devices through the internet?",
+answers:["Internet of Things","Television","Radio","Calculator"],
+correct:0
+},
+{
+question:"Which device is commonly used to access the internet?",
+answers:["Refrigerator","Smartphone","Electric Fan","Flashlight"],
+correct:1
+},
+{
+question:"Which of the following is used for online communication?",
+answers:["Email","Hammer","Saw","Screwdriver"],
+correct:0
+},
+{
+question:"What technology allows machinces to learn from data?",
+answers:["Artificial Intelligence","Paper Technology","Wood Technology","Ink Technology"],
+correct:0
+},
+{
+question:"Which of the following is a benefit of technology in education?",
+answers:["Faster access to imformation","Less learning","No communication","No research"],
+correct:0
+},
+{
+question:"Which platform allows people to connect and share online?",
+answers:["Social Media","Blackboard","Chalk","Paper"],
+correct:0
+},
+{
+question:"Why are emerging technologies important?",
+answers:["They make task easier","They remove electricity","They stop communication","They remove devices"],
+correct:0
+}
+];
+
+let shuffledQuiz = quiz.sort(()=>Math.random()-0.5);
+let currentQuestion=0;
+let score=0;
+let timeLeft=15;
+let timerInterval;
+
+const questionEl=document.getElementById("question");
+const answersEl=document.getElementById("answers");
+const scoreEl=document.getElementById("score");
+const timerEl=document.getElementById("timer");
+
+function startTimer(){
+    timeLeft=15;
+    timerEl.textContent="Time: "+timeLeft;
+    timerInterval=setInterval(()=>{
+        timeLeft--;
+        timerEl.textContent="Time: "+timeLeft;
+        if(timeLeft<=0){
+            clearInterval(timerInterval);
+            nextQuestion();
+        }
+    },1000);
+}
+
+function loadQuestion(){
+    if(currentQuestion>=shuffledQuiz.length){
+        endGame();
+        return;
+    }
+
+    const q=shuffledQuiz[currentQuestion];
+    questionEl.textContent=q.question;
+    answersEl.innerHTML="";
+
+    q.answers.forEach((answer,index)=>{
+        const button=document.createElement("button");
+        button.textContent=answer;
+        button.classList.add("btn");
+
+        button.addEventListener("click",()=>selectAnswer(button,index));
+        button.addEventListener("touchstart",()=>selectAnswer(button,index));
+
+        answersEl.appendChild(button);
+    });
+
+    startTimer();
+}
+
+function selectAnswer(button,index){
+    clearInterval(timerInterval);
+
+    const correctIndex=shuffledQuiz[currentQuestion].correct;
+    const buttons=document.querySelectorAll(".btn");
+
+    buttons.forEach((btn,i)=>{
+        if(i===correctIndex) btn.classList.add("correct");
+        if(i===index && index!==correctIndex) btn.classList.add("wrong");
+        btn.disabled=true;
+    });
+
+    if(index===correctIndex) score++;
+
+    scoreEl.textContent="Score: "+score;
+
+    setTimeout(nextQuestion,1000);
+}
+
+function nextQuestion(){
+    currentQuestion++;
+    loadQuestion();
+}
+
+function endGame(){
+    let rating="";
+    if(score>=8) rating="🏆 ICT Expert!";
+    else if(score>=5) rating="💻 Skilled Technician!";
+    else rating="📘 Keep Studying!";
+
+    questionEl.textContent="Game Over!";
+    answersEl.innerHTML=`
+        <p>You scored ${score} out of ${shuffledQuiz.length}</p>
+        <h2>${rating}</h2>
+        <button class="btn" onclick="restartGame()">Play Again</button>
+    `;
+    timerEl.textContent="";
+}
+
+function restartGame(){
+    shuffledQuiz=quiz.sort(()=>Math.random()-0.5);
+    currentQuestion=0;
+    score=0;
+    scoreEl.textContent="Score: 0";
+    loadQuestion();
+}
+
+
+loadQuestion();
+</script>
+
+</div>
+
+<div class="footer">
+
+  <h3>Contact Us</h3>
+
+  <div class="contact">
+    <p>Email: info@lcba.edu</p>
+    <p>Phone: 0961-074-5530</p>
+  </div>
+  
+  <h2>2026 LCBA TVL-ICT. All Rights Reserved</h2>
+</div>
+
+</body>
+</html>

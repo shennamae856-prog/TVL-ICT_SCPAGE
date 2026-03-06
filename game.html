@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TVL-ICT Hard Mode</title>
+
+<style>
+
+
+body {
+  font-family: Arial;
+  margin: 0;
+  background-color: #f1f1f1;
+  text-align: justify;   /* ADDED */
+}
+
+.container{
+    width:95%;
+    max-width:550px;
+    background:#111;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 0 25px cyan;
+}
+
+h1{
+    color:cyan;
+}
+
+.timer{
+    font-size:18px;
+    margin:10px 0;
+    color:orange;
+}
+
+.question{
+    margin:20px 0;
+    font-size:18px;
+}
+
+.btn{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border:none;
+    border-radius:8px;
+    font-size:15px;
+    cursor:pointer;
+    background:#00c6ff;
+    color:black;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#00ffcc;
+}
+
+.correct{
+    background:limegreen !important;
+}
+
+.wrong{
+    background:red !important;
+}
+
+.score{
+    margin-top:10px;
+}
+
+@media(max-width:480px){
+    .question{font-size:16px;}
+    .btn{font-size:14px;}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>TVL-ICT HARD MODE</h1>
+    <div class="timer" id="timer">Time: 15</div>
+    <div class="question" id="question"></div>
+    <div id="answers"></div>
+    <div class="score" id="score">Score: 0</div>
+</div>
+
+<script>
+const quiz = [
+{
+question:"Which layer of the OSI model is responsible for IP addressing?",
+answers:["Transport","Network","Session","Data Link"],
+correct:1
+},
+{
+question:"What command is used to test network connectivity?",
+answers:["ipconfig","ping","netstat","tracert"],
+correct:1
+},
+{
+question:"Which HTML tag is used to link JavaScript?",
+answers:["<script>","<js>","<javascript>","<code>"],
+correct:0
+},
+{
+question:"What does DHCP assign automatically?",
+answers:["MAC Address","IP Address","Hostname","DNS Record"],
+correct:1
+},
+{
+question:"Which device operates at Layer 2 of OSI?",
+answers:["Router","Switch","Modem","Firewall"],
+correct:1
+},
+{
+question:"What is the binary equivalent of decimal 10?",
+answers:["1010","1110","1001","1100"],
+correct:0
+},
+{
+question:"Which CSS property controls text size?",
+answers:["font-style","text-size","font-size","text-style"],
+correct:2
+},
+{
+question:"Which topology uses a central hub?",
+answers:["Bus","Ring","Star","Mesh"],
+correct:2
+},
+{
+question:"Which protocol secures web traffic?",
+answers:["HTTP","FTP","SMTP","HTTPS"],
+correct:3
+},
+{
+question:"Which port does HTTP use by default?",
+answers:["21","80","443","25"],
+correct:1
+}
+];
+
+let shuffledQuiz = quiz.sort(()=>Math.random()-0.5);
+let currentQuestion=0;
+let score=0;
+let timeLeft=15;
+let timerInterval;
+
+const questionEl=document.getElementById("question");
+const answersEl=document.getElementById("answers");
+const scoreEl=document.getElementById("score");
+const timerEl=document.getElementById("timer");
+
+function startTimer(){
+    timeLeft=15;
+    timerEl.textContent="Time: "+timeLeft;
+    timerInterval=setInterval(()=>{
+        timeLeft--;
+        timerEl.textContent="Time: "+timeLeft;
+        if(timeLeft<=0){
+            clearInterval(timerInterval);
+            nextQuestion();
+        }
+    },1000);
+}
+
+function loadQuestion(){
+    if(currentQuestion>=shuffledQuiz.length){
+        endGame();
+        return;
+    }
+
+    const q=shuffledQuiz[currentQuestion];
+    questionEl.textContent=q.question;
+    answersEl.innerHTML="";
+
+    q.answers.forEach((answer,index)=>{
+        const button=document.createElement("button");
+        button.textContent=answer;
+        button.classList.add("btn");
+
+        button.addEventListener("click",()=>selectAnswer(button,index));
+        button.addEventListener("touchstart",()=>selectAnswer(button,index));
+
+        answersEl.appendChild(button);
+    });
+
+    startTimer();
+}
+
+function selectAnswer(button,index){
+    clearInterval(timerInterval);
+
+    const correctIndex=shuffledQuiz[currentQuestion].correct;
+    const buttons=document.querySelectorAll(".btn");
+
+    buttons.forEach((btn,i)=>{
+        if(i===correctIndex) btn.classList.add("correct");
+        if(i===index && index!==correctIndex) btn.classList.add("wrong");
+        btn.disabled=true;
+    });
+
+    if(index===correctIndex) score++;
+
+    scoreEl.textContent="Score: "+score;
+
+    setTimeout(nextQuestion,1000);
+}
+
+function nextQuestion(){
+    currentQuestion++;
+    loadQuestion();
+}
+
+function endGame(){
+    let rating="";
+    if(score>=8) rating="🏆 ICT Expert!";
+    else if(score>=5) rating="💻 Skilled Technician!";
+    else rating="📘 Keep Studying!";
+
+    questionEl.textContent="Game Over!";
+    answersEl.innerHTML=`
+        <p>You scored ${score} out of ${shuffledQuiz.length}</p>
+        <h2>${rating}</h2>
+        <button class="btn" onclick="restartGame()">Play Again</button>
+    `;
+    timerEl.textContent="";
+}
+
+function restartGame(){
+    shuffledQuiz=quiz.sort(()=>Math.random()-0.5);
+    currentQuestion=0;
+    score=0;
+    scoreEl.textContent="Score: 0";
+    loadQuestion();
+}
+
+
+loadQuestion();
+</script>
+
+<a href="index.html">Back to TVL-ICT Page</a>
+
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Website</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="TVL-ICT.css">
+
+<style>
+
+body {
+  font-family: Arial;
+  margin: 0;
+  background-color: #171239;
+}
+
+/* Header */
+.header {
+  padding: 20px;
+  text-align: center;
+  background: #1d154f;
+  color: white;
+}
+
+/* Navigation */
+.navbar {
+  text-align: center;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.navbar a {
+  float: none;
+  display: inline-block;
+  color: rgb(8, 0, 40);
+  padding: 14px 20px;
+  text-decoration: none;
+}
+
+.navbar a:hover {
+  background-color: #ddd;
+  color: black;
+}
+
+/* Main */
+.main {
+  padding: 20px;
+  width: 95%;
+  max-width: 1100px;
+  margin: auto;
+  padding-top: 250px;
+}
+
+/* Vertical Cards */
+.card {
+  background-color: white;
+  padding: 30px;
+  margin-bottom: 20px;   /* spacing between sections */
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.02);
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.card {
+  background-color: white;
+  padding: 40px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  line-height: 1.7;
+  max-width: 900px;   /* limit width */
+  margin: 0 auto 20px auto;  /* center it */
+}
+
+.card h2 {
+  margin-top: 0;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 10px;
+}
+
+.card h3 {
+  margin-top: 25px;
+  color: #333;
+}
+
+.card ul, .card ol {
+  padding-left: 20px;
+}
+
+hr {
+  margin: 30px 0;
+  border: 1px solid #eee;
+}
+
+/* Footer */
+.footer {
+  padding: 20px;
+  text-align: center;
+  background: #ffffff;
+
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .gallery img {
+    max-width: 100%;
+  }
+}
+
+.gallery img {
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+
+#tvl ul,
+#tvl ol {
+  list-style-position: inside;
+  padding: 0;
+}
+
+#tvl li {
+  text-align:left;
+}
+
+.container {
+  gap: 30px;
+  max-width: 500px;
+  margin: auto;
+}
+
+.box {
+  padding: 20px;
+}
+
+h2 {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 20px;
+  }
+
+  h1, h2, h3 {
+    text-align: center;
+  }
+}
+
+/* FORCE JUSTIFY ALL TEXT CONTENT */
+.card p,
+.card li,
+.card ul,
+.card ol {
+  text-align: justify !important;
+}
+
+/* Keep headings centered */
+.card h1,
+.card h2,
+.card h3,
+.card h4 {
+  text-align: center !important;
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<div class="header_container">
+
+  
+<div class="header">
+  <h1>WELCOME TO LCBA</h1>
+  <h2>TVL-ICT</h2>
+</div>
+
+<div class="navbar">
+  <a href="index.html">About LCBA</a>
+  <a href="ICT.html">TVL-ICT</a>
+  <a href="IMAGES.html">Image Gallery</a>
+  <a href="VIDEO.html">Video Gallery</a>
+  <a href="ict-game.html" style="float:right">Games</a>
+</div>
+
+</div>
+
+
+<div class="main">
+
+  <!-- Section 1 -->
+  <div class="card" id="about">
+    <h2>About LCBA</h2>
+
+    
+ <div class="container">
+  <img src="founder.jpg" alt="Avatar" class="image">
+  <div class="overlay">
+    <div class="text">THE FOUNDER <br> PEDRO EVANGELISTA LLAMAS </div>
+  </div>
+</div>
+
+<p>Pedro Evangelista Llamas was born in Pagsanjan, Laguna on August 01, 1884. Both of his parents, Gabriel Llamas and Eleutera Evangelista were born and raised in the same town too.
+</p>
+
+<p>He studied in St. Joseph Catholic School in Hongkong for two years and continued his education in the United States where he received his Bachelor of Science in Pharmaceutical Chemistry from the University of Michigan.
+</p>
+
+<p>At the young age of 28, he married Josefa Gomez Francia on August 26, 1912 and was blessed with nine children: Herminio, Guadalupe, Fidel, Amor, Luis, Jose, Mario, Carlos, and Eva.</p>
+
+<p>At 32, he was elected Municipal President of Pagsanjan for four years (1916–1920). He declined to be re-elected to the position, even when the townspeople wanted him to continue on, due to his health problems.
+</p>
+
+<p>In 1923, he founded the Pagsanjan Academy to serve and augment the lack of schools in his town. Later on, he realized that there was also a need for secondary schools. Children from Pagsanjan went to Laguna High School in Sta. Cruz, Rural High in Los Banos or in Manila to further their schooling. However, no one went to Calamba, as there were no secondary schools there. This thought bore fruit and thus, Laguna Institute was established in 1930.</p>
+
+<p>The Laguna Institute flourished amidst the havoc and strife of World War II. It closed down temporarily in 1945 and opened its doors once again in 1950.
+</p>
+
+<p>Don Pedro Llamas died January 13, 1946 at the age of 61 due to a failing heart condition. His demise was a great loss for his family and to the community. Nevertheless, his love for the Filipinos of Laguna continued on with the legacy he left with his heirs; and that is of humble servitude exemplified by providing quality education to the community. He envisioned educating the community and equipping people to become leaders leading them into abundance.</p>
+
+  <hr>
+
+  <h3>Philosophy</h3>
+  <p>
+   Inspired by Dr. Jose Rizal’s educational principles, LCBA Education upholds a balanced curriculum towards holistic development for a better quality of life.
+  </p>
+
+  <h3>Vision</h3>
+  <p>
+    LCBA envisions to become an autonomous higher education institution committed to producing holistically developed and globally competitive lifelong learners.
+  </p>
+
+  <h3>Mission</h3>
+  <p>
+    LCBA commits itself to the total human development of the learners through value-laden and competency-based education, policy-relevant research, and sustainable community involvement.
+  </p>
+
+  <hr>
+
+  <h3>Core Values</h3>
+  <h4>As LCBAian, employees and students should develop and possess the following values:</h4>
+  <ul>
+    <li><strong>INTEGRITY</strong> – This means doing the right thing even when no one is looking.</li>
+    <li><strong>POSITIVITY</strong> –  This is finding the good in everything.</li>
+    <li><strong>MINDFULNESS</strong> – This is means respecting and accepting individual differences.</li>
+    <li><strong>EXCELENCE</strong> – This is exemplofying proper attitude, skill, and knowledge.</li>
+  </ul>
+
+  <h3>Quality Objectives</h3>
+  <ol>
+    <li>Promote total development among students for better quality of life;</li>
+    <li>Employ experientially and academically aligned educators;</li>
+    <li>Implement values-laden and competency-based education;</li>
+    <li>Conduct policy-relevant personnel and student research projects;</li>
+    <li>Acquire adequate library holdings and maximize library utilization <br> among faculty and students;</li>
+    <li>Provide curricular and co-curricular activities delivered by highly <br>competent and service-oriented personnel;</li>
+    <li>Provide state-of-the-art laboratories and facilities;</li>
+    <li> Provide a satisfactory, conducive, and safe learning environment;</li>
+    <li>Develop and utilize efficient and effective administrative systems;</li>
+    <li>Implement community-empowering extension program; and</li>
+    <li>Produce globally competitive graduates who are driven to pursue <br> further studies and are equipped for the world of employment and <br> entrepreneurship.</li>
+  </ol>
+
+  </div>
+</div>
+
+
+
+<div class="footer">
+
+  <h3>Contact Us</h3>
+
+  <div class="contact">
+    <p>Email: info@lcba.edu</p>
+    <p>Phone: 0961-074-5530</p>
+  </div>
+  
+  <h2>2026 LCBA TVL-ICT. All Rights Reserved</h2>
+</div>
+
+</body>
+</html>
